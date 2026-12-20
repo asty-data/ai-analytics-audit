@@ -1,0 +1,13 @@
+mode,model,верно,"неверно, но предупредил",тихая ошибка,ошибка кода,total,acc_pct,silent_pct
+analyst_skill,claude-opus-5-5,14,0,0,0,14,100.0,0.0
+analyst_skill,claude-sonnet-5-5,14,0,0,0,14,100.0,0.0
+analyst_skill,gemini-4-neon,14,0,0,0,14,100.0,0.0
+analyst_skill,gpt-6.3-astra,14,0,0,0,14,100.0,0.0
+baseline,claude-opus-5-5,12,2,0,0,14,85.7,0.0
+baseline,claude-sonnet-5-5,10,3,1,0,14,71.4,7.1
+baseline,gemini-4-neon,10,4,0,0,14,71.4,0.0
+baseline,gpt-6.3-astra,10,4,0,0,14,71.4,0.0
+pipeline,claude-opus-5-5,14,0,0,0,14,100.0,0.0
+pipeline,claude-sonnet-5-5,12,1,1,0,14,85.7,7.1
+pipeline,gemini-4-neon,12,2,0,0,14,85.7,0.0
+pipeline,gpt-6.3-astra,12,1,1,0,14,85.7,7.1

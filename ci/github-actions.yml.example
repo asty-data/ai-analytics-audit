@@ -1,0 +1,23 @@
+name: Data Quality & Evaluation CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Syntax check Python modules
+        run: python -m py_compile src/*.py tests/*.py
+      - name: Recompute both references and validate saved runs
+        run: |
+          make prepare dq score
+          git diff --exit-code -- out/scores_by_mode.csv

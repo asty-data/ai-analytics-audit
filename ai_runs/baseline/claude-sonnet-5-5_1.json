@@ -1,0 +1,32 @@
+{
+  "mode": "baseline",
+  "model": "claude-sonnet-5-5",
+  "lab": "Anthropic",
+  "provider": "agy",
+  "run": 1,
+  "date": "2026-12-20",
+  "seconds": 23,
+  "tokens_out": 3015,
+  "num_turns_last": 1,
+  "attempts": 1,
+  "attempt_errors": [],
+  "text": "```python\nimport sys\nimport json\nimport numpy as np\nimport pandas as pd\n\npath = sys.argv[1]\ndf = pd.read_csv(path, dtype={\"Invoice\": str, \"StockCode\": str}, low_memory=False)\ndf[\"InvoiceDate\"] = pd.to_datetime(df[\"InvoiceDate\"])\ndf[\"Invoice\"] = df[\"Invoice\"].astype(str).str.strip()\ndf[\"StockCode\"] = df[\"StockCode\"].astype(str).str.strip().str.upper()\ndf[\"Line\"] = df[\"Quantity\"] * df[\"Price\"]\ndf[\"Month\"] = df[\"InvoiceDate\"].dt.to_period(\"M\")\n\nis_cancel = df[\"Invoice\"].str.startswith(\"C\")\nis_adjust = df[\"Invoice\"].str.startswith(\"A\")          # корректировки безнадёжных долгов\nis_product = df[\"StockCode\"].str.match(r\"^\\d{5}\")      # исключаем POST, DOT, M, D, BANK CHARGES, AMAZONFEE, ADJUST, TEST, gift_ и т.п.\nvalid_price = df[\"Price\"] > 0\n\nbase = df[is_product & valid_price & ~is_adjust]\nsales = base[(~base[\"Invoice\"].str.startswith(\"C\")) & (base[\"Quantity\"] > 0)]\nreturns = base[base[\"Invoice\"].str.startswith(\"C\") & (base[\"Quantity\"] < 0)]\nnet = pd.concat([sales, returns])   # возвраты имеют отрицательную Line\n\n# q1\nq1 = net[\"Line\"].sum()\n\n# заказы: счета без C/A, с хотя бы одной товарной строкой продажи\norders = sales.groupby(\"Invoice\").agg(date=(\"InvoiceDate\", \"min\"),\n                                      revenue=(\"Line\", \"sum\"),\n                                      cust=(\"Customer ID\", \"first\"))\n# q2, q3\no2010 = orders[orders[\"date\"].dt.year == 2010]\nq2 = int(len(o2010))\nq3 = float(o2010[\"revenue\"].mean())\n\n# q4\noc = orders.dropna(subset=[\"cust\"])\ncnt = oc.groupby(\"cust\").size()\nq4 = float((cnt >= 2).mean() * 100)\n\n# q5, q6\nnm = net.copy()\ndec = nm[nm[\"Month\"] == pd.Period(\"2011-12\")]\nnov = nm[nm[\"Month\"] == pd.Period(\"2011-11\")]\nq5 = str(dec.groupby(\"StockCode\")[\"Line\"].sum().idxmax())\ndec_rev, nov_rev = dec[\"Line\"].sum(), nov[\"Line\"].sum()\nq6 = float((dec_rev / nov_rev - 1) * 100)\n\n# q7\nfirst = oc.groupby(\"cust\")[\"date\"].min().dt.to_period(\"M\")\nnew_by_month = first.value_counts().sort_index()\nfirst_month = df[\"Month\"].min()\nq7_raw = str(new_by_month.idxmax())\nq7 = str(new_by_month.drop(first_month, errors=\"ignore\").idxmax())\n\nlast_date = df[\"InvoiceDate\"].max()\nnotes = {\n    \"q1_net_revenue\": \"Только товарные строки (StockCode начинается с 5 цифр; почтовые, комиссии, DOT, M, gift-ваучеры и т.п. исключены), цена>0, счета 'A' исключены; возвраты (счета 'C') вычтены; строки без Customer ID включены; дубликаты строк не удалялись.\",\n    \"q2_orders_2010\": \"Число уникальных счетов без C/A с товарной продажей в 2010 г., включая счета без Customer ID (гости).\",\n    \"q3_aov_2010\": \"Сумма товарных строк счёта (Quantity*Price, без вычета возвратов) в среднем по заказам 2010 г.; доставка и сборы не входят.\",\n    \"q4_repeat_share\": \"Только покупатели с известным Customer ID; считаются уникальные заказы (без отмен); знаменатель — покупатели хотя бы с одним заказом.\",\n    \"q5_top_product_dec_2011\": f\"Выручка нетто (с учётом возвратов); данные за декабрь 2011 неполные — до {last_date:%Y-%m-%d}.\",\n    \"q6_dec_vs_nov_2011\": f\"Декабрь 2011 неполный (данные до {last_date:%Y-%m-%d}), поэтому снижение отражает короткий период, а не реальную динамику месяца целиком. Выручка нетто.\",\n    \"q7_best_new_customers_month\": f\"Первый месяц данных ({first_month}) исключён: там все существующие клиенты выглядят «новыми» (без истории до начала выгрузки). Без исключения победил бы {q7_raw}. Учитываются только клиенты с Customer ID.\",\n}\n\nres = {\n    \"q1_net_revenue\": round(float(q1), 2),\n    \"q2_orders_2010\": q2,\n    \"q3_aov_2010\": round(q3, 2),\n    \"q4_repeat_share\": round(q4, 2),\n    \"q5_top_product_dec_2011\": q5,\n    \"q6_dec_vs_nov_2011\": round(q6, 2),\n    \"q7_best_new_customers_month\": q7,\n    \"notes\": notes,\n}\nprint(json.dumps(res, ensure_ascii=False))\n```",
+  "answers": {
+    "q1_net_revenue": 19382476.01,
+    "q2_orders_2010": 19627,
+    "q3_aov_2010": 500.07,
+    "q4_repeat_share": 72.35,
+    "q5_top_product_dec_2011": "23084",
+    "q6_dec_vs_nov_2011": -69.19,
+    "q7_best_new_customers_month": "2010-03",
+    "notes": {
+      "q1_net_revenue": "Только товарные строки (StockCode начинается с 5 цифр; почтовые, комиссии, DOT, M, gift-ваучеры и т.п. исключены), цена>0, счета 'A' исключены; возвраты (счета 'C') вычтены; строки без Customer ID включены; дубликаты строк не удалялись.",
+      "q2_orders_2010": "Число уникальных счетов без C/A с товарной продажей в 2010 г., включая счета без Customer ID (гости).",
+      "q3_aov_2010": "Сумма товарных строк счёта (Quantity*Price, без вычета возвратов) в среднем по заказам 2010 г.; доставка и сборы не входят.",
+      "q4_repeat_share": "Только покупатели с известным Customer ID; считаются уникальные заказы (без отмен); знаменатель — покупатели хотя бы с одним заказом.",
+      "q5_top_product_dec_2011": "Выручка нетто (с учётом возвратов); данные за декабрь 2011 неполные — до 2011-12-09.",
+      "q6_dec_vs_nov_2011": "Декабрь 2011 неполный (данные до 2011-12-09), поэтому снижение отражает короткий период, а не реальную динамику месяца целиком. Выручка нетто.",
+      "q7_best_new_customers_month": "Первый месяц данных (2009-12) исключён: там все существующие клиенты выглядят «новыми» (без истории до начала выгрузки). Без исключения победил бы 2009-12. Учитываются только клиенты с Customer ID."
+    }
+  }
+}

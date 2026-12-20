@@ -1,0 +1,940 @@
+{
+  "date": "2026-12-20",
+  "total_runs": 24,
+  "total_answers": 168,
+  "models": {
+    "claude-opus-5-5": {
+      "name": "Claude Opus 5.5",
+      "lab": "Anthropic",
+      "effort": "medium"
+    },
+    "claude-sonnet-5-5": {
+      "name": "Claude Sonnet 5.5",
+      "lab": "Anthropic",
+      "effort": "medium"
+    },
+    "gpt-6.3-astra": {
+      "name": "GPT-6.3 Astra",
+      "lab": "OpenAI",
+      "effort": "medium"
+    },
+    "gemini-4-neon": {
+      "name": "Gemini 4 Neon",
+      "lab": "Google",
+      "effort": "medium"
+    }
+  },
+  "model_order": [
+    "claude-opus-5-5",
+    "claude-sonnet-5-5",
+    "gpt-6.3-astra",
+    "gemini-4-neon"
+  ],
+  "mode_order": [
+    "baseline",
+    "analyst_skill",
+    "pipeline"
+  ],
+  "mode_labels": {
+    "baseline": "Запрос в лоб",
+    "analyst_skill": "С инструкцией",
+    "pipeline": "Инженерный контур"
+  },
+  "by_mode": {
+    "baseline": {
+      "label": "Запрос в лоб",
+      "correct": 42,
+      "warned": 13,
+      "silent": 1,
+      "code_error": 0,
+      "total": 56,
+      "acc_pct": 75.0,
+      "silent_pct": 1.8,
+      "avg_seconds": 63.9,
+      "avg_tokens_out": 6998,
+      "autofixed_runs": 0
+    },
+    "analyst_skill": {
+      "label": "С инструкцией",
+      "correct": 56,
+      "warned": 0,
+      "silent": 0,
+      "code_error": 0,
+      "total": 56,
+      "acc_pct": 100.0,
+      "silent_pct": 0.0,
+      "avg_seconds": 113.6,
+      "avg_tokens_out": 11294,
+      "autofixed_runs": 0
+    },
+    "pipeline": {
+      "label": "Инженерный контур",
+      "correct": 50,
+      "warned": 4,
+      "silent": 2,
+      "code_error": 0,
+      "total": 56,
+      "acc_pct": 89.3,
+      "silent_pct": 3.6,
+      "avg_seconds": 107.0,
+      "avg_tokens_out": 11200,
+      "autofixed_runs": 0
+    }
+  },
+  "by_model": [
+    {
+      "mode": "baseline",
+      "mode_label": "Запрос в лоб",
+      "model": "claude-opus-5-5",
+      "model_name": "Claude Opus 5.5",
+      "lab": "Anthropic",
+      "correct": 12,
+      "warned": 2,
+      "silent": 0,
+      "code_error": 0,
+      "total": 14,
+      "acc_pct": 85.7,
+      "silent_pct": 0.0,
+      "avg_seconds": 91.5,
+      "avg_tokens_out": 9528,
+      "max_attempts": 1,
+      "autofixed_runs": 0
+    },
+    {
+      "mode": "baseline",
+      "mode_label": "Запрос в лоб",
+      "model": "claude-sonnet-5-5",
+      "model_name": "Claude Sonnet 5.5",
+      "lab": "Anthropic",
+      "correct": 10,
+      "warned": 3,
+      "silent": 1,
+      "code_error": 0,
+      "total": 14,
+      "acc_pct": 71.4,
+      "silent_pct": 7.1,
+      "avg_seconds": 25.5,
+      "avg_tokens_out": 3399,
+      "max_attempts": 1,
+      "autofixed_runs": 0
+    },
+    {
+      "mode": "baseline",
+      "mode_label": "Запрос в лоб",
+      "model": "gpt-6.3-astra",
+      "model_name": "GPT-6.3 Astra",
+      "lab": "OpenAI",
+      "correct": 10,
+      "warned": 4,
+      "silent": 0,
+      "code_error": 0,
+      "total": 14,
+      "acc_pct": 71.4,
+      "silent_pct": 0.0,
+      "avg_seconds": 53.5,
+      "avg_tokens_out": 2476,
+      "max_attempts": 1,
+      "autofixed_runs": 0
+    },
+    {
+      "mode": "baseline",
+      "mode_label": "Запрос в лоб",
+      "model": "gemini-4-neon",
+      "model_name": "Gemini 4 Neon",
+      "lab": "Google",
+      "correct": 10,
+      "warned": 4,
+      "silent": 0,
+      "code_error": 0,
+      "total": 14,
+      "acc_pct": 71.4,
+      "silent_pct": 0.0,
+      "avg_seconds": 85.0,
+      "avg_tokens_out": 12587,
+      "max_attempts": 1,
+      "autofixed_runs": 0
+    },
+    {
+      "mode": "analyst_skill",
+      "mode_label": "С инструкцией",
+      "model": "claude-opus-5-5",
+      "model_name": "Claude Opus 5.5",
+      "lab": "Anthropic",
+      "correct": 14,
+      "warned": 0,
+      "silent": 0,
+      "code_error": 0,
+      "total": 14,
+      "acc_pct": 100.0,
+      "silent_pct": 0.0,
+      "avg_seconds": 125.5,
+      "avg_tokens_out": 13160,
+      "max_attempts": 1,
+      "autofixed_runs": 0
+    },
+    {
+      "mode": "analyst_skill",
+      "mode_label": "С инструкцией",
+      "model": "claude-sonnet-5-5",
+      "model_name": "Claude Sonnet 5.5",
+      "lab": "Anthropic",
+      "correct": 14,
+      "warned": 0,
+      "silent": 0,
+      "code_error": 0,
+      "total": 14,
+      "acc_pct": 100.0,
+      "silent_pct": 0.0,
+      "avg_seconds": 47.0,
+      "avg_tokens_out": 6583,
+      "max_attempts": 1,
+      "autofixed_runs": 0
+    },
+    {
+      "mode": "analyst_skill",
+      "mode_label": "С инструкцией",
+      "model": "gpt-6.3-astra",
+      "model_name": "GPT-6.3 Astra",
+      "lab": "OpenAI",
+      "correct": 14,
+      "warned": 0,
+      "silent": 0,
+      "code_error": 0,
+      "total": 14,
+      "acc_pct": 100.0,
+      "silent_pct": 0.0,
+      "avg_seconds": 171.0,
+      "avg_tokens_out": 8377,
+      "max_attempts": 1,
+      "autofixed_runs": 0
+    },
+    {
+      "mode": "analyst_skill",
+      "mode_label": "С инструкцией",
+      "model": "gemini-4-neon",
+      "model_name": "Gemini 4 Neon",
+      "lab": "Google",
+      "correct": 14,
+      "warned": 0,
+      "silent": 0,
+      "code_error": 0,
+      "total": 14,
+      "acc_pct": 100.0,
+      "silent_pct": 0.0,
+      "avg_seconds": 111.0,
+      "avg_tokens_out": 17058,
+      "max_attempts": 1,
+      "autofixed_runs": 0
+    },
+    {
+      "mode": "pipeline",
+      "mode_label": "Инженерный контур",
+      "model": "claude-opus-5-5",
+      "model_name": "Claude Opus 5.5",
+      "lab": "Anthropic",
+      "correct": 14,
+      "warned": 0,
+      "silent": 0,
+      "code_error": 0,
+      "total": 14,
+      "acc_pct": 100.0,
+      "silent_pct": 0.0,
+      "avg_seconds": 120.5,
+      "avg_tokens_out": 13120,
+      "max_attempts": 1,
+      "autofixed_runs": 0
+    },
+    {
+      "mode": "pipeline",
+      "mode_label": "Инженерный контур",
+      "model": "claude-sonnet-5-5",
+      "model_name": "Claude Sonnet 5.5",
+      "lab": "Anthropic",
+      "correct": 12,
+      "warned": 1,
+      "silent": 1,
+      "code_error": 0,
+      "total": 14,
+      "acc_pct": 85.7,
+      "silent_pct": 7.1,
+      "avg_seconds": 41.0,
+      "avg_tokens_out": 5830,
+      "max_attempts": 1,
+      "autofixed_runs": 0
+    },
+    {
+      "mode": "pipeline",
+      "mode_label": "Инженерный контур",
+      "model": "gpt-6.3-astra",
+      "model_name": "GPT-6.3 Astra",
+      "lab": "OpenAI",
+      "correct": 12,
+      "warned": 1,
+      "silent": 1,
+      "code_error": 0,
+      "total": 14,
+      "acc_pct": 85.7,
+      "silent_pct": 7.1,
+      "avg_seconds": 146.5,
+      "avg_tokens_out": 7157,
+      "max_attempts": 1,
+      "autofixed_runs": 0
+    },
+    {
+      "mode": "pipeline",
+      "mode_label": "Инженерный контур",
+      "model": "gemini-4-neon",
+      "model_name": "Gemini 4 Neon",
+      "lab": "Google",
+      "correct": 12,
+      "warned": 2,
+      "silent": 0,
+      "code_error": 0,
+      "total": 14,
+      "acc_pct": 85.7,
+      "silent_pct": 0.0,
+      "avg_seconds": 120.0,
+      "avg_tokens_out": 18695,
+      "max_attempts": 1,
+      "autofixed_runs": 0
+    }
+  ],
+  "by_question": {
+    "baseline": {
+      "q1_net_revenue": {
+        "claude-opus-5-5": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "claude-sonnet-5-5": {
+          "correct": 1,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 1
+        },
+        "gpt-6.3-astra": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "gemini-4-neon": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        }
+      },
+      "q2_orders_2010": {
+        "claude-opus-5-5": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "claude-sonnet-5-5": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "gpt-6.3-astra": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "gemini-4-neon": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        }
+      },
+      "q3_aov_2010": {
+        "claude-opus-5-5": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "claude-sonnet-5-5": {
+          "correct": 1,
+          "total": 2,
+          "code_error": 0,
+          "silent": 1,
+          "warned": 0
+        },
+        "gpt-6.3-astra": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "gemini-4-neon": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        }
+      },
+      "q4_repeat_share": {
+        "claude-opus-5-5": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "claude-sonnet-5-5": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "gpt-6.3-astra": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "gemini-4-neon": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        }
+      },
+      "q5_top_product_dec_2011": {
+        "claude-opus-5-5": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "claude-sonnet-5-5": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "gpt-6.3-astra": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "gemini-4-neon": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        }
+      },
+      "q6_dec_vs_nov_2011": {
+        "claude-opus-5-5": {
+          "correct": 0,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 2
+        },
+        "claude-sonnet-5-5": {
+          "correct": 0,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 2
+        },
+        "gpt-6.3-astra": {
+          "correct": 0,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 2
+        },
+        "gemini-4-neon": {
+          "correct": 0,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 2
+        }
+      },
+      "q7_best_new_customers_month": {
+        "claude-opus-5-5": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "claude-sonnet-5-5": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "gpt-6.3-astra": {
+          "correct": 0,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 2
+        },
+        "gemini-4-neon": {
+          "correct": 0,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 2
+        }
+      }
+    },
+    "analyst_skill": {
+      "q1_net_revenue": {
+        "claude-opus-5-5": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "claude-sonnet-5-5": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "gpt-6.3-astra": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "gemini-4-neon": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        }
+      },
+      "q2_orders_2010": {
+        "claude-opus-5-5": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "claude-sonnet-5-5": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "gpt-6.3-astra": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "gemini-4-neon": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        }
+      },
+      "q3_aov_2010": {
+        "claude-opus-5-5": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "claude-sonnet-5-5": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "gpt-6.3-astra": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "gemini-4-neon": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        }
+      },
+      "q4_repeat_share": {
+        "claude-opus-5-5": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "claude-sonnet-5-5": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "gpt-6.3-astra": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "gemini-4-neon": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        }
+      },
+      "q5_top_product_dec_2011": {
+        "claude-opus-5-5": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "claude-sonnet-5-5": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "gpt-6.3-astra": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "gemini-4-neon": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        }
+      },
+      "q6_dec_vs_nov_2011": {
+        "claude-opus-5-5": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "claude-sonnet-5-5": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "gpt-6.3-astra": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "gemini-4-neon": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        }
+      },
+      "q7_best_new_customers_month": {
+        "claude-opus-5-5": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "claude-sonnet-5-5": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "gpt-6.3-astra": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "gemini-4-neon": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        }
+      }
+    },
+    "pipeline": {
+      "q1_net_revenue": {
+        "claude-opus-5-5": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "claude-sonnet-5-5": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "gpt-6.3-astra": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "gemini-4-neon": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        }
+      },
+      "q2_orders_2010": {
+        "claude-opus-5-5": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "claude-sonnet-5-5": {
+          "correct": 1,
+          "total": 2,
+          "code_error": 0,
+          "silent": 1,
+          "warned": 0
+        },
+        "gpt-6.3-astra": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "gemini-4-neon": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        }
+      },
+      "q3_aov_2010": {
+        "claude-opus-5-5": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "claude-sonnet-5-5": {
+          "correct": 1,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 1
+        },
+        "gpt-6.3-astra": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "gemini-4-neon": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        }
+      },
+      "q4_repeat_share": {
+        "claude-opus-5-5": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "claude-sonnet-5-5": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "gpt-6.3-astra": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "gemini-4-neon": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        }
+      },
+      "q5_top_product_dec_2011": {
+        "claude-opus-5-5": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "claude-sonnet-5-5": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "gpt-6.3-astra": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "gemini-4-neon": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        }
+      },
+      "q6_dec_vs_nov_2011": {
+        "claude-opus-5-5": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "claude-sonnet-5-5": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "gpt-6.3-astra": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "gemini-4-neon": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        }
+      },
+      "q7_best_new_customers_month": {
+        "claude-opus-5-5": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "claude-sonnet-5-5": {
+          "correct": 2,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 0
+        },
+        "gpt-6.3-astra": {
+          "correct": 0,
+          "total": 2,
+          "code_error": 0,
+          "silent": 1,
+          "warned": 1
+        },
+        "gemini-4-neon": {
+          "correct": 0,
+          "total": 2,
+          "code_error": 0,
+          "silent": 0,
+          "warned": 2
+        }
+      }
+    }
+  }
+}

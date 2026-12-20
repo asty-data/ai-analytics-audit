@@ -1,0 +1,56 @@
+{
+  "dataset": {
+    "name": "Online Retail II (UCI)",
+    "rows_raw": 1067371,
+    "rows_after_dedup_overlap": 1044848,
+    "period_start": "2009-12-01 07:45:00",
+    "period_end": "2011-12-09 12:50:00"
+  },
+  "trap_1_sheet_overlap": {
+    "label": "Перекрытие листов 1–9 дек 2010",
+    "overlap_rows": 22523,
+    "extra_revenue_gbp": 402363.51,
+    "clean_revenue_gbp": 18982948.13,
+    "naive_revenue_gbp": 19385311.64,
+    "clean_aov_2010_gbp": 479.3,
+    "naive_aov_2010_gbp": 500.15,
+    "aov_distortion_pct": 4.4,
+    "clean_orders_2010": 19627,
+    "naive_orders_2010_all_invoices": 26486
+  },
+  "trap_2_giant_cancellation": {
+    "label": "Отменённый заказ на 80 995 шт.",
+    "stock_code": "23843",
+    "description": "PAPER CRAFT , LITTLE BIRDIE",
+    "cancel_invoice": "C581484",
+    "qty": 80995,
+    "unit_price_gbp": 2.08,
+    "amount_gbp": 168469.6,
+    "date": "2011-12-09 09:27:00",
+    "clean_top_dec_2011": {
+      "stock_code": "23084",
+      "revenue_gbp": 9618.01
+    },
+    "naive_top_dec_2011": {
+      "stock_code": "23843",
+      "revenue_gbp": 168469.6
+    }
+  },
+  "trap_3_truncated_month": {
+    "label": "Обрезанный декабрь 2011",
+    "max_timestamp": "2011-12-09 12:50:00",
+    "dec_days_covered": 8,
+    "naive_dec_vs_nov_pct": -69.2,
+    "clean_8_full_days_pct": 10.2,
+    "same_ts_9days_1250_pct": 8.9,
+    "raw_9_days_pct": 1.4,
+    "swing_pp": 79.4
+  },
+  "trap_4_left_censoring": {
+    "label": "Левая граница выгрузки (декабрь 2009)",
+    "naive_top_month": "2009-12",
+    "naive_top_customers": 951,
+    "clean_top_month": "2010-03",
+    "clean_top_customers": 441
+  }
+}
